@@ -1,6 +1,6 @@
 from fastapi import FastAPI, HTTPException, Depends, Request, Form
-from fastapi.responses import RedirectResponse, HTMLResponse
-from fastapi.staticfiles import StaticFiles
+from fastapi.responses import RedirectResponse, JSONResponse
+from fastapi.middleware.cors import CORSMiddleware
 from starlette.middleware.sessions import SessionMiddleware
 import httpx
 import os
@@ -14,6 +14,15 @@ import json
 load_dotenv()
 
 app = FastAPI()
+
+# Add CORS middleware
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["http://localhost:3000"],  # Next.js dev server
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
 
 # Add session middleware
 app.add_middleware(
@@ -36,157 +45,7 @@ oauth.register(
 # Simple in-memory storage (replace with database in production)
 users_db = {}
 
-# HTML Templates
-LOGIN_PAGE = """
-<!DOCTYPE html>
-<html>
-<head>
-    <title>OAuth Login</title>
-    <style>
-        body { font-family: Arial, sans-serif; max-width: 600px; margin: 100px auto; }
-        .container { text-align: center; }
-        .button { 
-            display: inline-block; 
-            padding: 10px 20px; 
-            margin: 10px; 
-            background-color: #4285F4; 
-            color: white; 
-            text-decoration: none; 
-            border-radius: 5px;
-            cursor: pointer;
-        }
-    </style>
-</head>
-<body>
-    <div class="container">
-        <h1>Sales Outreach Platform</h1>
-        <p>Login with your preferred platform</p>
-        <a href="/auth/google" class="button">Login with Google</a>
-    </div>
-</body>
-</html>
-"""
-
-DASHBOARD_PAGE = """
-<!DOCTYPE html>
-<html>
-<head>
-    <title>Dashboard</title>
-    <style>
-        body {{ font-family: Arial, sans-serif; max-width: 600px; margin: 50px auto; }}
-        .container {{ border: 1px solid #ddd; padding: 20px; border-radius: 5px; }}
-        .user-info {{ background-color: #f9f9f9; padding: 15px; margin: 10px 0; border-radius: 3px; }}
-        .button {{ 
-            display: inline-block; 
-            padding: 10px 15px; 
-            margin: 5px; 
-            background-color: #4285F4; 
-            color: white; 
-            text-decoration: none; 
-            border-radius: 5px;
-            cursor: pointer;
-            border: none;
-        }}
-        .button.logout {{ background-color: #DC3545; }}
-    </style>
-</head>
-<body>
-    <div class="container">
-        <h1>Welcome, {user_name}!</h1>
-        <div class="user-info">
-            <h3>User Information</h3>
-            <p><strong>Email:</strong> {email}</p>
-            <p><strong>Provider:</strong> {provider}</p>
-            <p><strong>User ID:</strong> {user_id}</p>
-        </div>
-        
-        {x_credentials_html}
-        
-        <div class="user-info">
-            <h3>Send Email</h3>
-            <p style="font-size: 12px; color: #666; margin-bottom: 15px;">
-                <strong>Note:</strong> Emails sent via this platform may show a security warning in Gmail. 
-                This is normal for API-sent emails and doesn't affect delivery.
-            </p>
-            <form action="/api/send-email" method="post" id="emailForm">
-                <div style="margin-bottom: 10px;">
-                    <label for="to_email" style="display: block; margin-bottom: 5px; font-weight: bold;">To:</label>
-                    <input type="email" id="to_email" name="to_email" required 
-                           style="width: 100%; padding: 8px; border: 1px solid #ddd; border-radius: 3px;">
-                </div>
-                <div style="margin-bottom: 10px;">
-                    <label for="subject" style="display: block; margin-bottom: 5px; font-weight: bold;">Subject:</label>
-                    <input type="text" id="subject" name="subject" required 
-                           style="width: 100%; padding: 8px; border: 1px solid #ddd; border-radius: 3px;">
-                </div>
-                <div style="margin-bottom: 15px;">
-                    <label for="body" style="display: block; margin-bottom: 5px; font-weight: bold;">Message:</label>
-                    <textarea id="body" name="body" rows="5" required 
-                              style="width: 100%; padding: 8px; border: 1px solid #ddd; border-radius: 3px; resize: vertical;"></textarea>
-                </div>
-                <div style="margin-bottom: 15px;">
-                    <label style="display: block; margin-bottom: 5px; font-weight: bold;">Email Type:</label>
-                    <select id="emailType" style="padding: 8px; border: 1px solid #ddd; border-radius: 3px;">
-                        <option value="standard">Standard Email</option>
-                        <option value="professional">Professional Email (Better Deliverability)</option>
-                    </select>
-                </div>
-                <button type="submit" class="button" style="background-color: #28a745;">Send Email</button>
-            </form>
-            <div id="emailResult" style="margin-top: 10px; padding: 10px; border-radius: 3px; display: none;"></div>
-        </div>
-        
-        <div>
-            <a href="/auth/google" class="button">Connect Google</a>
-            <a href="/logout" class="button logout">Logout</a>
-        </div>
-    </div>
-    
-    <script>
-        document.getElementById('emailForm').addEventListener('submit', async function(e) {{
-            e.preventDefault();
-            
-            const formData = new FormData(this);
-            const resultDiv = document.getElementById('emailResult');
-            const emailType = document.getElementById('emailType').value;
-            
-            // Choose endpoint based on email type
-            const endpoint = emailType === 'professional' ? '/api/send-email-professional' : '/api/send-email';
-            
-            try {{
-                const response = await fetch(endpoint, {{
-                    method: 'POST',
-                    body: formData
-                }});
-                
-                const result = await response.json();
-                
-                if (response.ok) {{
-                    resultDiv.style.display = 'block';
-                    resultDiv.style.backgroundColor = '#d4edda';
-                    resultDiv.style.color = '#155724';
-                    resultDiv.style.border = '1px solid #c3e6cb';
-                    resultDiv.textContent = '✅ ' + result.message;
-                    this.reset();
-                }} else {{
-                    resultDiv.style.display = 'block';
-                    resultDiv.style.backgroundColor = '#f8d7da';
-                    resultDiv.style.color = '#721c24';
-                    resultDiv.style.border = '1px solid #f5c6cb';
-                    resultDiv.textContent = '❌ Error: ' + result.detail;
-                }}
-            }} catch (error) {{
-                resultDiv.style.display = 'block';
-                resultDiv.style.backgroundColor = '#f8d7da';
-                resultDiv.style.color = '#721c24';
-                resultDiv.style.border = '1px solid #f5c6cb';
-                resultDiv.textContent = '❌ Error: ' + error.message;
-            }}
-        }});
-    </script>
-</body>
-</html>
-"""
+# No HTML templates - frontend handles all UI
 
 
 def get_current_user(request: Request):
@@ -197,15 +56,27 @@ def get_current_user(request: Request):
 
 
 @app.get("/")
-async def index(request: Request):
-    if "user_id" in request.session:
-        return RedirectResponse(url="/dashboard")
-    return RedirectResponse(url="/login")
+async def index():
+    return {"message": "Sales Outreach API", "status": "running"}
 
 
-@app.get("/login")
-async def login():
-    return HTMLResponse(LOGIN_PAGE)
+@app.get("/api/auth/status")
+async def auth_status(request: Request):
+    """Check if user is authenticated"""
+    user_id = request.session.get("user_id")
+    if not user_id:
+        return {"authenticated": False}
+    
+    user = users_db.get(user_id, {})
+    return {
+        "authenticated": True,
+        "user": {
+            "user_id": user_id,
+            "name": user.get("name"),
+            "email": user.get("email"),
+            "provider": user.get("provider"),
+        }
+    }
 
 
 @app.get("/auth/google")
@@ -250,26 +121,14 @@ async def auth_google_callback(request: Request):
             request.session["email"] = user_info.get("email")
             request.session["provider"] = "google"
 
-            return RedirectResponse(url="/dashboard")
+            return RedirectResponse(url="http://localhost:3000/dashboard")
     except Exception as e:
         print(f"DEBUG: OAuth callback error: {str(e)}")
         print(f"DEBUG: Error type: {type(e)}")
         raise HTTPException(status_code=400, detail=str(e))
 
 
-@app.get("/dashboard")
-async def dashboard(request: Request, user_id: str = Depends(get_current_user)):
-    user = users_db.get(user_id, {})
-
-    html_content = DASHBOARD_PAGE.format(
-        user_name=request.session.get("user_name"),
-        email=request.session.get("email"),
-        provider=request.session.get("provider"),
-        user_id=user_id,
-        x_credentials_html="",
-    )
-
-    return HTMLResponse(html_content)
+# Dashboard removed - handled by frontend
 
 
 @app.get("/api/user")
@@ -284,10 +143,10 @@ async def get_user(user_id: str = Depends(get_current_user)):
     }
 
 
-@app.get("/logout")
+@app.post("/api/logout")
 async def logout(request: Request):
     request.session.clear()
-    return RedirectResponse(url="/login")
+    return {"message": "Logged out successfully"}
 
 
 @app.post("/api/send-email")
