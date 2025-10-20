@@ -55,7 +55,6 @@ LOGIN_PAGE = """
             border-radius: 5px;
             cursor: pointer;
         }
-        .button.x { background-color: #1DA1F2; }
     </style>
 </head>
 <body>
@@ -63,7 +62,6 @@ LOGIN_PAGE = """
         <h1>Sales Outreach Platform</h1>
         <p>Login with your preferred platform</p>
         <a href="/auth/google" class="button">Login with Google</a>
-        <a href="/auth/x" class="button x">Login with X</a>
     </div>
 </body>
 </html>
@@ -140,7 +138,6 @@ DASHBOARD_PAGE = """
         
         <div>
             <a href="/auth/google" class="button">Connect Google</a>
-            <a href="/auth/x" class="button">Connect X</a>
             <a href="/logout" class="button logout">Logout</a>
         </div>
     </div>
@@ -263,25 +260,13 @@ async def auth_google_callback(request: Request):
 @app.get("/dashboard")
 async def dashboard(request: Request, user_id: str = Depends(get_current_user)):
     user = users_db.get(user_id, {})
-    x_credentials = user.get("x_credentials")
-
-    x_credentials_html = ""
-    if x_credentials:
-        x_credentials_html = f"""
-        <div class="user-info">
-            <h3>X Credentials</h3>
-            <p><strong>X Username:</strong> {x_credentials.get("username")}</p>
-            <p><strong>X User ID:</strong> {x_credentials.get("user_id")}</p>
-            <p><strong>Connected:</strong> Yes</p>
-        </div>
-        """
 
     html_content = DASHBOARD_PAGE.format(
         user_name=request.session.get("user_name"),
         email=request.session.get("email"),
         provider=request.session.get("provider"),
         user_id=user_id,
-        x_credentials_html=x_credentials_html,
+        x_credentials_html="",
     )
 
     return HTMLResponse(html_content)
@@ -296,8 +281,6 @@ async def get_user(user_id: str = Depends(get_current_user)):
         "name": user.get("name"),
         "email": user.get("email"),
         "provider": user.get("provider"),
-        "has_x_credentials": "x_credentials" in user,
-        "x_username": user.get("x_credentials", {}).get("username"),
     }
 
 
