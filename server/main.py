@@ -18,7 +18,7 @@ app = FastAPI()
 # Add CORS middleware
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["http://localhost:3000"],  # Next.js dev server
+    allow_origins=["http://localhost:3000", "http://localhost:5173"],  # Frontend dev servers
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
@@ -121,11 +121,16 @@ async def auth_google_callback(request: Request):
             request.session["email"] = user_info.get("email")
             request.session["provider"] = "google"
 
-            return RedirectResponse(url="http://localhost:3000/dashboard")
+            # Get the frontend URL from query params or default to localhost:3000
+            frontend_url = request.query_params.get("frontend_url", "http://localhost:3000")
+            return RedirectResponse(url=frontend_url, status_code=302)
     except Exception as e:
         print(f"DEBUG: OAuth callback error: {str(e)}")
         print(f"DEBUG: Error type: {type(e)}")
-        raise HTTPException(status_code=400, detail=str(e))
+        # Redirect to frontend with error message
+        frontend_url = request.query_params.get("frontend_url", "http://localhost:3000")
+        error_url = f"{frontend_url}?error={str(e)}"
+        return RedirectResponse(url=error_url, status_code=302)
 
 
 # Dashboard removed - handled by frontend
