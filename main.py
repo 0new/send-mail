@@ -28,23 +28,9 @@ oauth.register(
     client_id=os.getenv("GOOGLE_CLIENT_ID"),
     client_secret=os.getenv("GOOGLE_CLIENT_SECRET"),
     server_metadata_url="https://accounts.google.com/.well-known/openid-configuration",
-    client_kwargs={"scope": "openid email profile https://www.googleapis.com/auth/gmail.send"},
-)
-
-# X (Twitter) OAuth 1.0a Configuration
-oauth.register(
-    name="x",
-    client_id=os.getenv("X_API_KEY"),
-    client_secret=os.getenv("X_API_SECRET"),
-    request_token_url="https://api.twitter.com/oauth/request_token",
-    request_token_params={
-        "oauth_callback": os.getenv(
-            "X_OAUTH_CALLBACK_URL", "http://localhost:5000/auth/x/callback"
-        )
+    client_kwargs={
+        "scope": "openid email profile https://www.googleapis.com/auth/gmail.send"
     },
-    access_token_url="https://api.twitter.com/oauth/access_token",
-    authorize_url="https://twitter.com/oauth/authenticate",
-    api_base_url="https://api.twitter.com/1.1/",
 )
 
 # Simple in-memory storage (replace with database in production)
@@ -232,7 +218,9 @@ async def auth_google(request: Request):
     )
     print(f"DEBUG: Using redirect_uri: {redirect_uri}")
     print(f"DEBUG: Google OAuth client_id: {os.getenv('GOOGLE_CLIENT_ID')}")
-    print(f"DEBUG: Google OAuth client_secret: {'SET' if os.getenv('GOOGLE_CLIENT_SECRET') else 'NOT SET'}")
+    print(
+        f"DEBUG: Google OAuth client_secret: {'SET' if os.getenv('GOOGLE_CLIENT_SECRET') else 'NOT SET'}"
+    )
     return await oauth.google.authorize_redirect(request, redirect_uri)
 
 
@@ -269,71 +257,6 @@ async def auth_google_callback(request: Request):
     except Exception as e:
         print(f"DEBUG: OAuth callback error: {str(e)}")
         print(f"DEBUG: Error type: {type(e)}")
-        raise HTTPException(status_code=400, detail=str(e))
-
-
-@app.get("/auth/x")
-async def auth_x(request: Request):
-    try:
-        redirect_uri = os.getenv(
-            "X_OAUTH_CALLBACK_URL", "http://localhost:5000/auth/x/callback"
-        )
-        return await oauth.x.authorize_redirect(request, redirect_uri)
-    except Exception as e:
-        raise HTTPException(status_code=400, detail=str(e))
-
-
-@app.get("/auth/x/callback")
-async def auth_x_callback(request: Request):
-    try:
-        token = await oauth.x.authorize_access_token(request)
-
-        # Get user info from X using the token
-        async with httpx.AsyncClient() as client:
-            resp = await client.get(
-                "https://api.twitter.com/1.1/account/verify_credentials.json?include_email=true",
-                headers={
-                    "Authorization": f'OAuth oauth_consumer_key="{os.getenv("X_API_KEY")}", oauth_token="{token.get("access_token")}"'
-                },
-            )
-            user_info = resp.json()
-
-        user_id = user_info.get("id_str")
-
-        # Store X credentials
-        if "user_id" in request.session:
-            # User already logged in, add X credentials
-            if request.session["user_id"] in users_db:
-                users_db[request.session["user_id"]]["x_credentials"] = {
-                    "access_token": token.get("access_token"),
-                    "access_token_secret": token.get("access_token_secret"),
-                    "username": user_info.get("screen_name"),
-                    "user_id": user_id,
-                    "name": user_info.get("name"),
-                }
-                request.session["x_connected"] = True
-        else:
-            # New X login
-            users_db[user_id] = {
-                "name": user_info.get("name"),
-                "email": user_info.get("email"),
-                "provider": "x",
-                "x_credentials": {
-                    "access_token": token.get("access_token"),
-                    "access_token_secret": token.get("access_token_secret"),
-                    "username": user_info.get("screen_name"),
-                    "user_id": user_id,
-                },
-            }
-
-            request.session["user_id"] = user_id
-            request.session["user_name"] = user_info.get("name")
-            request.session["email"] = user_info.get("email")
-            request.session["provider"] = "x"
-
-        return RedirectResponse(url="/dashboard")
-
-    except Exception as e:
         raise HTTPException(status_code=400, detail=str(e))
 
 
@@ -390,64 +313,68 @@ async def send_email(
     to_email: str = Form(...),
     subject: str = Form(...),
     body: str = Form(...),
-    user_id: str = Depends(get_current_user)
+    user_id: str = Depends(get_current_user),
 ):
     """Send email using Gmail API"""
     try:
         user = users_db.get(user_id, {})
         oauth_token = user.get("oauth_token", {})
         access_token = oauth_token.get("access_token")
-        
+
         if not access_token:
             raise HTTPException(status_code=400, detail="No Google OAuth token found")
-        
+
         # Create email message with professional headers
-        message = email.mime.text.MIMEText(body, 'plain', 'utf-8')
-        message['to'] = to_email
-        message['subject'] = subject
-        
+        message = email.mime.text.MIMEText(body, "plain", "utf-8")
+        message["to"] = to_email
+        message["subject"] = subject
+
         # Use the authenticated user's email as sender
         sender_email = user.get("email", "noreply@example.com")
         sender_name = user.get("name", "Sales Outreach")
-        message['from'] = f"{sender_name} <{sender_email}>"
-        message['reply-to'] = sender_email
-        
+        message["from"] = f"{sender_name} <{sender_email}>"
+        message["reply-to"] = sender_email
+
         # Professional headers to improve deliverability
-        message['X-Mailer'] = 'Sales Outreach Platform v1.0'
-        message['X-Priority'] = '3'
-        message['X-MSMail-Priority'] = 'Normal'
-        message['X-Report-Abuse'] = f'Please report abuse to abuse@{sender_email.split("@")[1]}'
-        
+        message["X-Mailer"] = "Sales Outreach Platform v1.0"
+        message["X-Priority"] = "3"
+        message["X-MSMail-Priority"] = "Normal"
+        message["X-Report-Abuse"] = (
+            f"Please report abuse to abuse@{sender_email.split('@')[1]}"
+        )
+
         # Add message ID for tracking
         import uuid
-        message['Message-ID'] = f"<{uuid.uuid4()}@{sender_email.split('@')[1]}>"
-        
+
+        message["Message-ID"] = f"<{uuid.uuid4()}@{sender_email.split('@')[1]}>"
+
         # Add proper content type
-        message['Content-Type'] = 'text/plain; charset=utf-8'
-        message['Content-Transfer-Encoding'] = 'quoted-printable'
-        
+        message["Content-Type"] = "text/plain; charset=utf-8"
+        message["Content-Transfer-Encoding"] = "quoted-printable"
+
         # Encode message
-        raw_message = base64.urlsafe_b64encode(message.as_bytes()).decode('utf-8')
-        
+        raw_message = base64.urlsafe_b64encode(message.as_bytes()).decode("utf-8")
+
         # Send email via Gmail API
         async with httpx.AsyncClient() as client:
             response = await client.post(
                 "https://gmail.googleapis.com/gmail/v1/users/me/messages/send",
                 headers={
                     "Authorization": f"Bearer {access_token}",
-                    "Content-Type": "application/json"
+                    "Content-Type": "application/json",
                 },
-                json={
-                    "raw": raw_message
-                }
+                json={"raw": raw_message},
             )
-            
+
             if response.status_code == 200:
                 return {"status": "success", "message": "Email sent successfully"}
             else:
                 error_detail = response.text
-                raise HTTPException(status_code=response.status_code, detail=f"Gmail API error: {error_detail}")
-                
+                raise HTTPException(
+                    status_code=response.status_code,
+                    detail=f"Gmail API error: {error_detail}",
+                )
+
     except Exception as e:
         print(f"DEBUG: Email sending error: {str(e)}")
         raise HTTPException(status_code=500, detail=f"Failed to send email: {str(e)}")
@@ -459,41 +386,44 @@ async def send_email_professional(
     to_email: str = Form(...),
     subject: str = Form(...),
     body: str = Form(...),
-    user_id: str = Depends(get_current_user)
+    user_id: str = Depends(get_current_user),
 ):
     """Send email using professional approach with better deliverability"""
     try:
         user = users_db.get(user_id, {})
         oauth_token = user.get("oauth_token", {})
         access_token = oauth_token.get("access_token")
-        
+
         if not access_token:
             raise HTTPException(status_code=400, detail="No Google OAuth token found")
-        
+
         # Create a more professional email structure
         sender_email = user.get("email", "noreply@example.com")
         sender_name = user.get("name", "Sales Outreach")
-        
+
         # Create multipart message for better formatting
         from email.mime.multipart import MIMEMultipart
         from email.mime.text import MIMEText
-        
-        msg = MIMEMultipart('alternative')
-        msg['Subject'] = subject
-        msg['From'] = f"{sender_name} <{sender_email}>"
-        msg['To'] = to_email
-        msg['Reply-To'] = sender_email
-        
+
+        msg = MIMEMultipart("alternative")
+        msg["Subject"] = subject
+        msg["From"] = f"{sender_name} <{sender_email}>"
+        msg["To"] = to_email
+        msg["Reply-To"] = sender_email
+
         # Add professional headers
-        msg['X-Mailer'] = 'Professional Email Service v1.0'
-        msg['X-Priority'] = '3'
-        msg['X-MSMail-Priority'] = 'Normal'
-        msg['X-Report-Abuse'] = f'Please report abuse to abuse@{sender_email.split("@")[1]}'
-        
+        msg["X-Mailer"] = "Professional Email Service v1.0"
+        msg["X-Priority"] = "3"
+        msg["X-MSMail-Priority"] = "Normal"
+        msg["X-Report-Abuse"] = (
+            f"Please report abuse to abuse@{sender_email.split('@')[1]}"
+        )
+
         # Add message ID
         import uuid
-        msg['Message-ID'] = f"<{uuid.uuid4()}@{sender_email.split('@')[1]}>"
-        
+
+        msg["Message-ID"] = f"<{uuid.uuid4()}@{sender_email.split('@')[1]}>"
+
         # Create both plain text and HTML versions
         text_content = body
         html_content = f"""
@@ -510,39 +440,45 @@ async def send_email_professional(
         </body>
         </html>
         """
-        
+
         # Attach both versions
-        part1 = MIMEText(text_content, 'plain', 'utf-8')
-        part2 = MIMEText(html_content, 'html', 'utf-8')
-        
+        part1 = MIMEText(text_content, "plain", "utf-8")
+        part2 = MIMEText(html_content, "html", "utf-8")
+
         msg.attach(part1)
         msg.attach(part2)
-        
+
         # Encode message
-        raw_message = base64.urlsafe_b64encode(msg.as_bytes()).decode('utf-8')
-        
+        raw_message = base64.urlsafe_b64encode(msg.as_bytes()).decode("utf-8")
+
         # Send email via Gmail API
         async with httpx.AsyncClient() as client:
             response = await client.post(
                 "https://gmail.googleapis.com/gmail/v1/users/me/messages/send",
                 headers={
                     "Authorization": f"Bearer {access_token}",
-                    "Content-Type": "application/json"
+                    "Content-Type": "application/json",
                 },
-                json={
-                    "raw": raw_message
-                }
+                json={"raw": raw_message},
             )
-            
+
             if response.status_code == 200:
-                return {"status": "success", "message": "Professional email sent successfully"}
+                return {
+                    "status": "success",
+                    "message": "Professional email sent successfully",
+                }
             else:
                 error_detail = response.text
-                raise HTTPException(status_code=response.status_code, detail=f"Gmail API error: {error_detail}")
-                
+                raise HTTPException(
+                    status_code=response.status_code,
+                    detail=f"Gmail API error: {error_detail}",
+                )
+
     except Exception as e:
         print(f"DEBUG: Professional email sending error: {str(e)}")
-        raise HTTPException(status_code=500, detail=f"Failed to send professional email: {str(e)}")
+        raise HTTPException(
+            status_code=500, detail=f"Failed to send professional email: {str(e)}"
+        )
 
 
 @app.get("/health")
