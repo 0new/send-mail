@@ -18,7 +18,7 @@ app = FastAPI()
 # Add CORS middleware
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["http://localhost:3000", "http://localhost:5173"],  # Frontend dev servers
+    allow_origins=["http://localhost:3000"],  # Frontend dev server
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
@@ -81,10 +81,15 @@ async def auth_status(request: Request):
 
 @app.get("/auth/google")
 async def auth_google(request: Request):
+    # Store the frontend URL in session so we can retrieve it after OAuth callback
+    frontend_url = request.query_params.get("frontend_url", "http://localhost:3000")
+    request.session["frontend_url"] = frontend_url
+    
     redirect_uri = os.getenv(
         "GOOGLE_OAUTH_CALLBACK_URL", "http://localhost:5000/oauth2callback"
     )
     print(f"DEBUG: Using redirect_uri: {redirect_uri}")
+    print(f"DEBUG: Frontend URL stored in session: {frontend_url}")
     print(f"DEBUG: Google OAuth client_id: {os.getenv('GOOGLE_CLIENT_ID')}")
     print(
         f"DEBUG: Google OAuth client_secret: {'SET' if os.getenv('GOOGLE_CLIENT_SECRET') else 'NOT SET'}"
@@ -97,6 +102,11 @@ async def auth_google_callback(request: Request):
     print(f"DEBUG: OAuth callback called with URL: {request.url}")
     print(f"DEBUG: Query params: {dict(request.query_params)}")
     print(f"DEBUG: Session data: {dict(request.session)}")
+    
+    # Get the frontend URL from session (stored during initial auth request)
+    frontend_url = request.session.get("frontend_url", "http://localhost:3000")
+    print(f"DEBUG: Frontend URL from session: {frontend_url}")
+    
     try:
         token = await oauth.google.authorize_access_token(request)
         print(f"DEBUG: Token received: {token}")
@@ -121,14 +131,12 @@ async def auth_google_callback(request: Request):
             request.session["email"] = user_info.get("email")
             request.session["provider"] = "google"
 
-            # Get the frontend URL from query params or default to localhost:3000
-            frontend_url = request.query_params.get("frontend_url", "http://localhost:3000")
+            # Redirect back to frontend
             return RedirectResponse(url=frontend_url, status_code=302)
     except Exception as e:
         print(f"DEBUG: OAuth callback error: {str(e)}")
         print(f"DEBUG: Error type: {type(e)}")
         # Redirect to frontend with error message
-        frontend_url = request.query_params.get("frontend_url", "http://localhost:3000")
         error_url = f"{frontend_url}?error={str(e)}"
         return RedirectResponse(url=error_url, status_code=302)
 

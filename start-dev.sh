@@ -20,10 +20,9 @@ start_server() {
         uv venv 
     fi
     
-    source .venv/bin/activate
     uv pip install -e .
     echo "Starting server on http://localhost:5000"
-    uvicorn main:app --reload --host 0.0.0.0 --port 5000 &
+    .venv/bin/uvicorn main:app --reload --host 0.0.0.0 --port 5000 &
     SERVER_PID=$!
     cd ..
 }
@@ -37,7 +36,7 @@ start_frontend() {
         bun install
     fi
     
-    echo "Starting frontend on http://localhost:5173"
+    echo "Starting frontend on http://localhost:3000"
     bun dev &
     FRONTEND_PID=$!
     cd ..
@@ -80,7 +79,7 @@ start_frontend
 echo ""
 echo "✅ Development environment started successfully!"
 echo ""
-echo "📱 Frontend: http://localhost:5173"
+echo "📱 Frontend: http://localhost:3000"
 echo "🔧 Backend API: http://localhost:5000"
 echo "📚 API Docs: http://localhost:5000/docs"
 echo ""
