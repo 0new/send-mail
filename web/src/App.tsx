@@ -26,10 +26,10 @@ function App() {
     <AuthProvider>
       <div className="min-h-screen bg-l-bg-1 dark:bg-d-bg-1 text-l-text-1 dark:text-d-text-1">
         {/* Theme Toggle - Fixed Position */}
-        <div className="fixed top-4 right-4 z-50">
+        <div className="fixed top-6.5 bottom-0.5 right-4 z-50">
           <ThemeToggle />
         </div>
-        
+
         {/* Main App Content */}
         <AppContent />
       </div>

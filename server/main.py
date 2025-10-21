@@ -191,7 +191,7 @@ async def send_email(
         message["reply-to"] = sender_email
 
         # Professional headers to improve deliverability
-        message["X-Mailer"] = "Sales Outreach Platform v1.0"
+        message["X-Mailer"] = "sbl.so v1.0"
         message["X-Priority"] = "3"
         message["X-MSMail-Priority"] = "Normal"
         message["X-Report-Abuse"] = (
@@ -267,7 +267,7 @@ async def send_email_professional(
         msg["Reply-To"] = sender_email
 
         # Add professional headers
-        msg["X-Mailer"] = "Professional Email Service v1.0"
+        msg["X-Mailer"] = "sbl.so v1.0"
         msg["X-Priority"] = "3"
         msg["X-MSMail-Priority"] = "Normal"
         msg["X-Report-Abuse"] = (
@@ -288,7 +288,7 @@ async def send_email_professional(
                 <div style="white-space: pre-wrap;">{body}</div>
                 <hr style="margin: 20px 0; border: none; border-top: 1px solid #eee;">
                 <p style="font-size: 12px; color: #666;">
-                    This email was sent from {sender_name} via Sales Outreach Platform.
+                    You've been contacted by sbl.so
                     <br>If you have any questions, please reply directly to this email.
                 </p>
             </div>

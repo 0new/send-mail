@@ -134,11 +134,11 @@ Best regards,
       <form onSubmit={handleSubmit} className="space-y-6">
         {/* Email Type Selection */}
         <div>
-          <label className="block text-sm font-medium text-l-text-1 dark:text-d-text-1 mb-2">
+          <label className="block text-base font-bold text-l-text-1 dark:text-d-text-1 mb-3 tracking-tight">
             Email Type
           </label>
-          <div className="flex space-x-4">
-            <label className="flex items-center">
+          <div className="flex space-x-6">
+            <label className="flex items-center cursor-pointer">
               <input
                 type="radio"
                 value="professional"
@@ -146,9 +146,9 @@ Best regards,
                 onChange={(e) => setEmailType(e.target.value as 'professional')}
                 className="mr-2"
               />
-              <span className="text-sm text-l-text-2 dark:text-d-text-2">Professional</span>
+              <span className="text-base font-medium text-l-text-2 dark:text-d-text-2">Professional</span>
             </label>
-            <label className="flex items-center">
+            <label className="flex items-center cursor-pointer">
               <input
                 type="radio"
                 value="standard"
@@ -156,14 +156,14 @@ Best regards,
                 onChange={(e) => setEmailType(e.target.value as 'standard')}
                 className="mr-2"
               />
-              <span className="text-sm text-l-text-2 dark:text-d-text-2">Standard</span>
+              <span className="text-base font-medium text-l-text-2 dark:text-d-text-2">Standard</span>
             </label>
           </div>
         </div>
 
         {/* Email Templates */}
         <div>
-          <label className="block text-sm font-medium text-l-text-1 dark:text-d-text-1 mb-3">
+          <label className="block text-base font-bold text-l-text-1 dark:text-d-text-1 mb-4 tracking-tight">
             Quick Templates
           </label>
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
@@ -172,17 +172,17 @@ Best regards,
                 key={index}
                 type="button"
                 onClick={() => applyTemplate(template)}
-                className="text-left p-4 bg-l-bg-1 dark:bg-d-bg-1 hover:bg-l-bg-3 dark:hover:bg-d-bg-3 rounded-lg border border-border-l dark:border-border-d transition-colors group"
+                className="text-left p-5 bg-l-bg-1 dark:bg-d-bg-1 hover:bg-l-bg-3 dark:hover:bg-d-bg-3 rounded-lg border border-border-l dark:border-border-d transition-colors group"
               >
-                <div className="flex items-center justify-between mb-1">
-                  <span className="font-semibold text-sm text-l-text-1 dark:text-d-text-1 group-hover:text-accent-1">
+                <div className="flex items-center justify-between mb-2">
+                  <span className="font-bold text-base text-l-text-1 dark:text-d-text-1 group-hover:text-accent-1 tracking-tight">
                     {template.name}
                   </span>
                   <svg className="w-4 h-4 text-l-text-3 dark:text-d-text-3 group-hover:text-accent-1 transition-colors" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
                   </svg>
                 </div>
-                <p className="text-xs text-l-text-3 dark:text-d-text-3">Click to apply</p>
+                <p className="text-sm font-medium text-l-text-3 dark:text-d-text-3">Click to apply</p>
               </button>
             ))}
           </div>
@@ -190,7 +190,7 @@ Best regards,
 
         {/* To Email */}
         <div>
-          <label htmlFor="to_email" className="block text-sm font-medium text-l-text-1 dark:text-d-text-1 mb-2">
+          <label htmlFor="to_email" className="block text-base font-bold text-l-text-1 dark:text-d-text-1 mb-3 tracking-tight">
             To Email *
           </label>
           <input
@@ -198,7 +198,7 @@ Best regards,
             id="to_email"
             value={formData.to_email}
             onChange={(e) => handleInputChange('to_email', e.target.value)}
-            className={`w-full px-3 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-accent-1 ${
+            className={`w-full px-4 py-3 border rounded-md focus:outline-none focus:ring-2 focus:ring-accent-1 text-base font-medium ${
               errors.to_email
                 ? 'border-accent-danger'
                 : 'border-border-l dark:border-border-d bg-l-bg-1 dark:bg-d-bg-1 text-l-text-1 dark:text-d-text-1'
@@ -212,7 +212,7 @@ Best regards,
 
         {/* Subject */}
         <div>
-          <label htmlFor="subject" className="block text-sm font-medium text-l-text-1 dark:text-d-text-1 mb-2">
+          <label htmlFor="subject" className="block text-base font-bold text-l-text-1 dark:text-d-text-1 mb-3 tracking-tight">
             Subject *
           </label>
           <input
@@ -220,7 +220,7 @@ Best regards,
             id="subject"
             value={formData.subject}
             onChange={(e) => handleInputChange('subject', e.target.value)}
-            className={`w-full px-3 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-accent-1 ${
+            className={`w-full px-4 py-3 border rounded-md focus:outline-none focus:ring-2 focus:ring-accent-1 text-base font-medium ${
               errors.subject
                 ? 'border-accent-danger'
                 : 'border-border-l dark:border-border-d bg-l-bg-1 dark:bg-d-bg-1 text-l-text-1 dark:text-d-text-1'
@@ -234,7 +234,7 @@ Best regards,
 
         {/* Body */}
         <div>
-          <label htmlFor="body" className="block text-sm font-medium text-l-text-1 dark:text-d-text-1 mb-2">
+          <label htmlFor="body" className="block text-base font-bold text-l-text-1 dark:text-d-text-1 mb-3 tracking-tight">
             Message *
           </label>
           <textarea
@@ -242,7 +242,7 @@ Best regards,
             rows={8}
             value={formData.body}
             onChange={(e) => handleInputChange('body', e.target.value)}
-            className={`w-full px-3 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-accent-1 resize-vertical ${
+            className={`w-full px-4 py-3 border rounded-md focus:outline-none focus:ring-2 focus:ring-accent-1 resize-vertical text-base font-medium leading-relaxed ${
               errors.body
                 ? 'border-accent-danger'
                 : 'border-border-l dark:border-border-d bg-l-bg-1 dark:bg-d-bg-1 text-l-text-1 dark:text-d-text-1'
@@ -259,7 +259,7 @@ Best regards,
           <button
             type="submit"
             disabled={isLoading}
-            className="px-8 py-3 bg-accent-1 hover:bg-accent-2 disabled:bg-l-bg-3 dark:disabled:bg-d-bg-3 disabled:text-l-text-3 dark:disabled:text-d-text-3 text-white font-semibold rounded-md focus:outline-none focus:ring-2 focus:ring-accent-1 transition-colors duration-200 flex items-center"
+            className="px-8 py-3 bg-accent-1 hover:bg-accent-2 disabled:bg-l-bg-3 dark:disabled:bg-d-bg-3 disabled:text-l-text-3 dark:disabled:text-d-text-3 text-white text-base font-bold rounded-md focus:outline-none focus:ring-2 focus:ring-accent-1 transition-colors duration-200 flex items-center tracking-tight"
           >
             {isLoading ? (
               <>

@@ -42,25 +42,23 @@ const Dashboard: React.FC = () => {
     <div className="min-h-screen bg-l-bg-1 dark:bg-d-bg-1">
       {/* Header */}
       <header className="bg-l-bg-1 dark:bg-d-bg-1 border-b border-border-l dark:border-border-d sticky top-0 z-40">
-        <div className="container mx-auto px-6 py-4 pr-16">
+        <div className="container mx-auto px-6 py-5 pr-16">
           <div className="flex justify-between items-center">
-            <div className="flex items-center">
-              <h1 className="text-2xl font-bold text-l-text-1 dark:text-d-text-1">
-                Sales <span className="text-accent-1">Outreach</span>
-              </h1>
+            <div className="flex items-center h-12">
+              <img src="/sbl.so.png" alt="sbl.so" className="h-22 mix-blend-multiply dark:mix-blend-lighten" />
             </div>
 
             <div className="flex items-center space-x-4">
-              <div className="flex items-center space-x-3 px-3 py-1.5 bg-l-bg-2 dark:bg-d-bg-2 rounded-md border border-border-l dark:border-border-d">
+              <div className="flex items-center space-x-3 px-4 py-2 bg-l-bg-2 dark:bg-d-bg-2 rounded-md border border-border-l dark:border-border-d">
                 <User className="w-4 h-4 text-l-text-3 dark:text-d-text-3" />
-                <span className="text-sm text-l-text-2 dark:text-d-text-2">
+                <span className="text-sm font-semibold text-l-text-2 dark:text-d-text-2">
                   {user?.name || 'User'}
                 </span>
               </div>
 
               <button
                 onClick={handleLogout}
-                className="px-4 py-2 text-sm text-l-text-2 dark:text-d-text-2 hover:text-l-text-1 dark:hover:text-d-text-1 hover:bg-l-bg-2 dark:hover:bg-d-bg-2 rounded-md transition-colors border border-border-l dark:border-border-d flex items-center space-x-2"
+                className="px-4 py-2 text-sm font-semibold text-l-text-2 dark:text-d-text-2 hover:text-l-text-1 dark:hover:text-d-text-1 hover:bg-l-bg-2 dark:hover:bg-d-bg-2 rounded-md transition-colors border border-border-l dark:border-border-d flex items-center space-x-2"
                 title="Logout"
               >
                 <LogOut className="w-4 h-4" />
@@ -75,55 +73,23 @@ const Dashboard: React.FC = () => {
       <main className="container mx-auto px-6 py-16">
         {/* Welcome Hero Section */}
         <section className="text-center mb-16">
-          <h2 className="text-4xl md:text-5xl font-extrabold text-l-text-1 dark:text-d-text-1 leading-tight">
-            Welcome back, <span className="text-accent-1">{user?.name?.split(' ')[0]}</span>!
+          <h2 className="text-5xl md:text-6xl font-bold text-l-text-1 dark:text-d-text-1 leading-tight tracking-tight">
+            Welcome back, <span className="text-accent-1 font-extrabold">{user?.name?.split(' ')[0]}</span>!
           </h2>
-          <p className="mt-4 max-w-2xl mx-auto text-lg text-l-text-2 dark:text-d-text-2">
+          <p className="mt-6 max-w-2xl mx-auto text-xl md:text-2xl font-medium text-l-text-2 dark:text-d-text-2 leading-relaxed">
             Ready to send professional emails that convert? Use your AI-powered platform to reach prospects and close deals.
           </p>
         </section>
 
         {/* Stats Section */}
-        <section className="mb-16">
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-6 text-center max-w-5xl mx-auto">
-            <div className="bg-l-bg-2 dark:bg-d-bg-2 p-6 rounded-lg border border-border-l dark:border-border-d">
-              <div className="flex items-center justify-center mb-2">
-                <Mail className="w-5 h-5 text-accent-1 mr-2" />
-              </div>
-              <p className="text-3xl font-bold text-accent-1">Ready</p>
-              <p className="text-l-text-2 dark:text-d-text-2 mt-1 text-sm">Email System</p>
-            </div>
-            <div className="bg-l-bg-2 dark:bg-d-bg-2 p-6 rounded-lg border border-border-l dark:border-border-d">
-              <div className="flex items-center justify-center mb-2">
-                <CheckCircle className="w-5 h-5 text-accent-success mr-2" />
-              </div>
-              <p className="text-3xl font-bold text-accent-success">Active</p>
-              <p className="text-l-text-2 dark:text-d-text-2 mt-1 text-sm">Gmail Connected</p>
-            </div>
-            <div className="bg-l-bg-2 dark:bg-d-bg-2 p-6 rounded-lg border border-border-l dark:border-border-d">
-              <div className="flex items-center justify-center mb-2">
-                <Clock className="w-5 h-5 text-accent-1 mr-2" />
-              </div>
-              <p className="text-3xl font-bold text-accent-1">24/7</p>
-              <p className="text-l-text-2 dark:text-d-text-2 mt-1 text-sm">Available</p>
-            </div>
-            <div className="bg-l-bg-2 dark:bg-d-bg-2 p-6 rounded-lg border border-border-l dark:border-border-d">
-              <div className="flex items-center justify-center mb-2">
-                <User className="w-5 h-5 text-accent-warning mr-2" />
-              </div>
-              <p className="text-3xl font-bold text-accent-warning">Pro</p>
-              <p className="text-l-text-2 dark:text-d-text-2 mt-1 text-sm">Account Status</p>
-            </div>
-          </div>
-        </section>
 
         {/* Email Form Section */}
         <section className="mb-16 max-w-5xl mx-auto">
           <div className="text-center mb-8">
-            <h3 className="text-3xl font-bold text-l-text-1 dark:text-d-text-1 mb-2">
+            <h3 className="text-4xl font-bold text-l-text-1 dark:text-d-text-1 mb-3 tracking-tight">
               Compose Your Message
             </h3>
-            <p className="text-l-text-2 dark:text-d-text-2">
+            <p className="text-lg md:text-xl font-medium text-l-text-2 dark:text-d-text-2 leading-relaxed">
               Use the form below to send professional emails through Gmail
             </p>
           </div>
@@ -132,16 +98,16 @@ const Dashboard: React.FC = () => {
 
         {/* Tips & Best Practices Section */}
         <section className="max-w-5xl mx-auto">
-          <h3 className="text-3xl font-bold text-center mb-2">
+          <h3 className="text-4xl md:text-5xl font-bold text-center mb-3 tracking-tight">
             Best Practices for Email Outreach
           </h3>
-          <p className="text-center text-l-text-2 dark:text-d-text-2 mb-10">
+          <p className="text-center text-lg md:text-xl font-medium text-l-text-2 dark:text-d-text-2 mb-12 leading-relaxed">
             Follow these proven strategies to maximize your response rates
           </p>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            <div className="bg-l-bg-2 dark:bg-d-bg-2 p-6 rounded-lg border border-border-l dark:border-border-d">
-              <h4 className="text-lg font-bold text-l-text-1 dark:text-d-text-1 mb-3">Subject Lines</h4>
-              <ul className="text-sm text-l-text-2 dark:text-d-text-2 space-y-2">
+            <div className="bg-l-bg-2 dark:bg-d-bg-2 p-8 rounded-lg border border-border-l dark:border-border-d">
+              <h4 className="text-xl font-bold text-l-text-1 dark:text-d-text-1 mb-4 tracking-tight">Subject Lines</h4>
+              <ul className="text-base font-medium text-l-text-2 dark:text-d-text-2 space-y-3">
                 <li className="flex items-start">
                   <CheckCircle className="w-4 h-4 text-accent-success mr-2 mt-0.5 flex-shrink-0" />
                   <span>Keep them under 50 characters</span>
@@ -156,9 +122,9 @@ const Dashboard: React.FC = () => {
                 </li>
               </ul>
             </div>
-            <div className="bg-l-bg-2 dark:bg-d-bg-2 p-6 rounded-lg border border-border-l dark:border-border-d">
-              <h4 className="text-lg font-bold text-l-text-1 dark:text-d-text-1 mb-3">Email Content</h4>
-              <ul className="text-sm text-l-text-2 dark:text-d-text-2 space-y-2">
+            <div className="bg-l-bg-2 dark:bg-d-bg-2 p-8 rounded-lg border border-border-l dark:border-border-d">
+              <h4 className="text-xl font-bold text-l-text-1 dark:text-d-text-1 mb-4 tracking-tight">Email Content</h4>
+              <ul className="text-base font-medium text-l-text-2 dark:text-d-text-2 space-y-3">
                 <li className="flex items-start">
                   <CheckCircle className="w-4 h-4 text-accent-success mr-2 mt-0.5 flex-shrink-0" />
                   <span>Personalize the opening line</span>
@@ -173,9 +139,9 @@ const Dashboard: React.FC = () => {
                 </li>
               </ul>
             </div>
-            <div className="bg-l-bg-2 dark:bg-d-bg-2 p-6 rounded-lg border border-border-l dark:border-border-d">
-              <h4 className="text-lg font-bold text-l-text-1 dark:text-d-text-1 mb-3">Follow-up Strategy</h4>
-              <ul className="text-sm text-l-text-2 dark:text-d-text-2 space-y-2">
+            <div className="bg-l-bg-2 dark:bg-d-bg-2 p-8 rounded-lg border border-border-l dark:border-border-d">
+              <h4 className="text-xl font-bold text-l-text-1 dark:text-d-text-1 mb-4 tracking-tight">Follow-up Strategy</h4>
+              <ul className="text-base font-medium text-l-text-2 dark:text-d-text-2 space-y-3">
                 <li className="flex items-start">
                   <CheckCircle className="w-4 h-4 text-accent-success mr-2 mt-0.5 flex-shrink-0" />
                   <span>Wait 3-5 days before following up</span>
