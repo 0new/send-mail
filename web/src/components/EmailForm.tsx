@@ -130,16 +130,7 @@ Best regards,
   };
 
   return (
-    <div className="bg-l-bg-2 dark:bg-d-bg-2 rounded-lg border border-border-l dark:border-border-d p-6">
-      <div className="mb-6">
-        <h3 className="text-lg font-semibold text-l-text-1 dark:text-d-text-1 mb-2">
-          Send Email
-        </h3>
-        <p className="text-sm text-l-text-2 dark:text-d-text-2">
-          Compose and send professional emails through your Gmail account
-        </p>
-      </div>
-
+    <div className="bg-l-bg-2 dark:bg-d-bg-2 rounded-lg border border-border-l dark:border-border-d p-8 shadow-lg">
       <form onSubmit={handleSubmit} className="space-y-6">
         {/* Email Type Selection */}
         <div>
@@ -172,18 +163,26 @@ Best regards,
 
         {/* Email Templates */}
         <div>
-          <label className="block text-sm font-medium text-l-text-1 dark:text-d-text-1 mb-2">
+          <label className="block text-sm font-medium text-l-text-1 dark:text-d-text-1 mb-3">
             Quick Templates
           </label>
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
             {emailTemplates.map((template, index) => (
               <button
                 key={index}
                 type="button"
                 onClick={() => applyTemplate(template)}
-                className="text-left p-3 text-xs bg-l-bg-3 dark:bg-d-bg-3 hover:bg-l-bg-hover dark:hover:bg-d-bg-hover rounded border border-border-l dark:border-border-d transition-colors"
+                className="text-left p-4 bg-l-bg-1 dark:bg-d-bg-1 hover:bg-l-bg-3 dark:hover:bg-d-bg-3 rounded-lg border border-border-l dark:border-border-d transition-colors group"
               >
-                {template.name}
+                <div className="flex items-center justify-between mb-1">
+                  <span className="font-semibold text-sm text-l-text-1 dark:text-d-text-1 group-hover:text-accent-1">
+                    {template.name}
+                  </span>
+                  <svg className="w-4 h-4 text-l-text-3 dark:text-d-text-3 group-hover:text-accent-1 transition-colors" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
+                  </svg>
+                </div>
+                <p className="text-xs text-l-text-3 dark:text-d-text-3">Click to apply</p>
               </button>
             ))}
           </div>
@@ -256,20 +255,20 @@ Best regards,
         </div>
 
         {/* Submit Button */}
-        <div className="flex justify-end">
+        <div className="flex justify-end pt-4 border-t border-border-l dark:border-border-d">
           <button
             type="submit"
             disabled={isLoading}
-            className="px-6 py-2 bg-accent-1 hover:bg-accent-2 disabled:bg-l-bg-3 dark:disabled:bg-d-bg-3 text-white rounded-md focus:outline-none focus:ring-2 focus:ring-accent-1 transition-colors duration-200 flex items-center"
+            className="px-8 py-3 bg-accent-1 hover:bg-accent-2 disabled:bg-l-bg-3 dark:disabled:bg-d-bg-3 disabled:text-l-text-3 dark:disabled:text-d-text-3 text-white font-semibold rounded-md focus:outline-none focus:ring-2 focus:ring-accent-1 transition-colors duration-200 flex items-center"
           >
             {isLoading ? (
               <>
-                <div className="animate-spin rounded-full h-4 w-4 border-b-2 border-white mr-2"></div>
-                Sending...
+                <div className="animate-spin rounded-full h-5 w-5 border-b-2 border-white mr-2"></div>
+                Sending Email...
               </>
             ) : (
               <>
-                <svg className="w-4 h-4 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <svg className="w-5 h-5 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8" />
                 </svg>
                 Send Email
