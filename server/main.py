@@ -339,3 +339,177 @@ async def send_email_professional(
 @app.get("/health")
 async def health():
     return {"status": "ok"}
+
+
+@app.get("/api/profiles")
+async def get_profiles():
+    """Get all profiles that have email addresses"""
+    import json
+    import os
+    from pathlib import Path
+    
+    profiles_dir = Path("/home/ab/linkedin_automation/flow_scraper/json_data")
+    profiles = []
+    
+    # Read all profile JSON files
+    for file_path in profiles_dir.glob("*_profile.json"):
+        try:
+            with open(file_path, 'r') as f:
+                data = json.load(f)
+                
+            # Check if profile has email
+            person = data.get("person", {})
+            emails = person.get("emails", [])
+            
+            if emails and len(emails) > 0:
+                profile = {
+                    "name": person.get("name", "Unknown"),
+                    "company": person.get("company", ""),
+                    "title": person.get("title", ""),
+                    "email": emails[0],
+                    "location": person.get("location", ""),
+                    "headline": data.get("headline", ""),
+                    "experience": data.get("experience", [])[:2]  # First 2 experiences
+                }
+                profiles.append(profile)
+        except Exception as e:
+            print(f"Error reading {file_path}: {str(e)}")
+            continue
+    
+    return {"profiles": profiles}
+
+
+@app.post("/api/generate-email")
+async def generate_email(
+    name: str = Form(...),
+    company: str = Form(...),
+    title: str = Form(...),
+    email: str = Form(...),
+    category: str = Form(...),
+    headline: str = Form(""),
+    experience: str = Form(""),
+):
+    """Generate personalized email using Gemini API"""
+    
+    # Get Gemini API key from environment
+    gemini_api_key = os.getenv("GEMINI_API_KEY")
+    if not gemini_api_key:
+        raise HTTPException(status_code=500, detail="GEMINI_API_KEY not set in environment")
+    
+    # Prepare the prompt based on category
+    category_prompts = {
+        "fun": """You are writing a fun, engaging, and slightly playful outreach email. 
+        Use emojis sparingly, keep it casual but professional, and inject personality.
+        Make it feel like a friendly conversation starter.""",
+        
+        "professional": """You are writing a highly professional business outreach email.
+        Use formal language, focus on value proposition, and maintain a business tone.
+        Be concise, clear, and respectful of their time.""",
+        
+        "casual": """You are writing a casual, friendly outreach email.
+        Keep it conversational, warm, and approachable without being too formal.
+        Strike a balance between professional and friendly."""
+    }
+    
+    category_style = category_prompts.get(category, category_prompts["professional"])
+    
+    prompt = f"""{category_style}
+
+Write a personalized outreach email to:
+- Name: {name}
+- Title: {title}
+- Company: {company}
+- Headline: {headline}
+
+Additional context:
+{experience if experience else "No additional experience provided"}
+
+The email should:
+1. Be 3-4 paragraphs maximum
+2. Reference their specific role and company
+3. Have a clear call-to-action
+4. Be genuine and personalized
+5. Include a compelling subject line
+
+Format your response as:
+Subject: [subject line]
+
+[email body]
+
+Do not include any greetings like "Dear" or signatures. Just the subject and body."""
+
+    # Make raw API call to Gemini
+    async with httpx.AsyncClient() as client:
+        try:
+            response = await client.post(
+                f"https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash-exp:generateContent?key={gemini_api_key}",
+                json={
+                    "contents": [{
+                        "parts": [{
+                            "text": prompt
+                        }]
+                    }],
+                    "generationConfig": {
+                        "temperature": 0.9,
+                        "topK": 40,
+                        "topP": 0.95,
+                        "maxOutputTokens": 1024,
+                    }
+                },
+                headers={
+                    "Content-Type": "application/json"
+                },
+                timeout=30.0
+            )
+            
+            if response.status_code == 200:
+                result = response.json()
+                
+                # Extract the generated text
+                try:
+                    generated_text = result["candidates"][0]["content"]["parts"][0]["text"]
+                    
+                    # Parse subject and body
+                    lines = generated_text.strip().split('\n')
+                    subject = ""
+                    body = []
+                    
+                    for i, line in enumerate(lines):
+                        if line.startswith("Subject:"):
+                            subject = line.replace("Subject:", "").strip()
+                        elif subject and line.strip():
+                            body.append(line)
+                    
+                    body_text = '\n'.join(body).strip()
+                    
+                    return {
+                        "success": True,
+                        "subject": subject,
+                        "body": body_text,
+                        "recipient_email": email,
+                        "recipient_name": name,
+                        "category": category
+                    }
+                except (KeyError, IndexError) as e:
+                    raise HTTPException(
+                        status_code=500,
+                        detail=f"Failed to parse Gemini response: {str(e)}"
+                    )
+            else:
+                error_detail = response.text
+                raise HTTPException(
+                    status_code=response.status_code,
+                    detail=f"Gemini API error: {error_detail}"
+                )
+                
+        except httpx.TimeoutException:
+            raise HTTPException(
+                status_code=504,
+                detail="Gemini API request timed out"
+            )
+        except Exception as e:
+            print(f"DEBUG: Email generation error: {str(e)}")
+            raise HTTPException(
+                status_code=500,
+                detail=f"Failed to generate email: {str(e)}"
+            )
