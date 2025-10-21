@@ -75,6 +75,8 @@ async def auth_status(request: Request):
             "name": user.get("name"),
             "email": user.get("email"),
             "provider": user.get("provider"),
+            "profile_name": user.get("profile_name"),
+            "profile_description": user.get("profile_description"),
         }
     }
 
@@ -153,6 +155,45 @@ async def get_user(user_id: str = Depends(get_current_user)):
         "name": user.get("name"),
         "email": user.get("email"),
         "provider": user.get("provider"),
+        "profile_name": user.get("profile_name"),
+        "profile_description": user.get("profile_description"),
+    }
+
+
+@app.post("/api/user/profile")
+async def update_user_profile(
+    request: Request,
+    profile_name: str = Form(...),
+    profile_description: str = Form(...),
+    user_id: str = Depends(get_current_user),
+):
+    """Update user profile information"""
+    user = users_db.get(user_id, {})
+    
+    # Update profile information
+    user["profile_name"] = profile_name
+    user["profile_description"] = profile_description
+    
+    users_db[user_id] = user
+    
+    return {
+        "success": True,
+        "message": "Profile updated successfully",
+        "profile": {
+            "profile_name": profile_name,
+            "profile_description": profile_description,
+        }
+    }
+
+
+@app.get("/api/user/profile")
+async def get_user_profile(user_id: str = Depends(get_current_user)):
+    """Get user profile information"""
+    user = users_db.get(user_id, {})
+    
+    return {
+        "profile_name": user.get("profile_name", user.get("name", "")),
+        "profile_description": user.get("profile_description", ""),
     }
 
 
@@ -381,6 +422,7 @@ async def get_profiles():
 
 @app.post("/api/generate-email")
 async def generate_email(
+    request: Request,
     name: str = Form(...),
     company: str = Form(...),
     title: str = Form(...),
@@ -388,6 +430,7 @@ async def generate_email(
     category: str = Form(...),
     headline: str = Form(""),
     experience: str = Form(""),
+    user_id: str = Depends(get_current_user),
 ):
     """Generate personalized email using Gemini API"""
     
@@ -395,6 +438,11 @@ async def generate_email(
     gemini_api_key = os.getenv("GEMINI_API_KEY")
     if not gemini_api_key:
         raise HTTPException(status_code=500, detail="GEMINI_API_KEY not set in environment")
+    
+    # Get sender information
+    user = users_db.get(user_id, {})
+    sender_name = user.get("profile_name", user.get("name", ""))
+    sender_description = user.get("profile_description", "")
     
     # Prepare the prompt based on category
     category_prompts = {
@@ -413,7 +461,14 @@ async def generate_email(
     
     category_style = category_prompts.get(category, category_prompts["professional"])
     
+    # Build sender context
+    sender_context = f"Your name is {sender_name}."
+    if sender_description:
+        sender_context += f" {sender_description}"
+    
     prompt = f"""{category_style}
+
+{sender_context}
 
 Write a personalized outreach email to:
 - Name: {name}
@@ -421,7 +476,7 @@ Write a personalized outreach email to:
 - Company: {company}
 - Headline: {headline}
 
-Additional context:
+Additional context about recipient:
 {experience if experience else "No additional experience provided"}
 
 The email should:
@@ -430,6 +485,7 @@ The email should:
 3. Have a clear call-to-action
 4. Be genuine and personalized
 5. Include a compelling subject line
+6. Write from the perspective of {sender_name}, incorporating their background naturally
 
 Format your response as:
 Subject: [subject line]

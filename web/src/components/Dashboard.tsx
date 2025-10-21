@@ -1,7 +1,8 @@
 import React, { useState } from 'react';
 import { useAuth } from '../contexts/AuthContext';
 import EmailForm from './EmailForm';
-import { LogOut, Mail, CheckCircle, Clock, User, Check, X } from 'lucide-react';
+import ProfileSettings from './ProfileSettings';
+import { LogOut, Mail, CheckCircle, Clock, User, Check, X, Settings } from 'lucide-react';
 
 interface NotificationState {
   show: boolean;
@@ -16,6 +17,7 @@ const Dashboard: React.FC = () => {
     type: 'success',
     message: '',
   });
+  const [activeTab, setActiveTab] = useState<'email' | 'profile'>('profile');
 
   const handleEmailSent = (success: boolean, message: string) => {
     setNotification({
@@ -83,18 +85,70 @@ const Dashboard: React.FC = () => {
 
         {/* Stats Section */}
 
-        {/* Email Form Section */}
-        <section className="mb-16 max-w-5xl mx-auto">
-          <div className="text-center mb-8">
-            <h3 className="text-4xl font-bold text-l-text-1 dark:text-d-text-1 mb-3 tracking-tight">
-              Compose Your Message
-            </h3>
-            <p className="text-lg md:text-xl font-medium text-l-text-2 dark:text-d-text-2 leading-relaxed">
-              Use the form below to send professional emails through Gmail
-            </p>
+        {/* Tab Navigation */}
+        <section className="mb-8 max-w-5xl mx-auto">
+          <div className="flex justify-center space-x-4">
+            <button
+              onClick={() => setActiveTab('profile')}
+              className={`px-6 py-3 text-base font-bold rounded-md transition-colors duration-200 flex items-center space-x-2 ${
+                activeTab === 'profile'
+                  ? 'bg-accent-1 text-white'
+                  : 'bg-l-bg-2 dark:bg-d-bg-2 text-l-text-2 dark:text-d-text-2 hover:bg-l-bg-3 dark:hover:bg-d-bg-3 border border-border-l dark:border-border-d'
+              }`}
+            >
+              <Settings className="w-5 h-5" />
+              <span>Profile Settings</span>
+            </button>
+            <button
+              onClick={() => setActiveTab('email')}
+              className={`px-6 py-3 text-base font-bold rounded-md transition-colors duration-200 flex items-center space-x-2 ${
+                activeTab === 'email'
+                  ? 'bg-accent-1 text-white'
+                  : 'bg-l-bg-2 dark:bg-d-bg-2 text-l-text-2 dark:text-d-text-2 hover:bg-l-bg-3 dark:hover:bg-d-bg-3 border border-border-l dark:border-border-d'
+              }`}
+            >
+              <Mail className="w-5 h-5" />
+              <span>Compose Email</span>
+            </button>
           </div>
-          <EmailForm onEmailSent={handleEmailSent} />
         </section>
+
+        {/* Profile Settings Section */}
+        {activeTab === 'profile' && (
+          <section className="mb-16 max-w-5xl mx-auto">
+            <div className="text-center mb-8">
+              <h3 className="text-4xl font-bold text-l-text-1 dark:text-d-text-1 mb-3 tracking-tight">
+                Set Up Your Profile
+              </h3>
+              <p className="text-lg md:text-xl font-medium text-l-text-2 dark:text-d-text-2 leading-relaxed">
+                Tell us about yourself so the AI can write personalized emails on your behalf
+              </p>
+            </div>
+            <ProfileSettings onProfileUpdated={() => {
+              setNotification({
+                show: true,
+                type: 'success',
+                message: 'Profile updated! Now you can compose personalized emails.',
+              });
+              setTimeout(() => setNotification(prev => ({ ...prev, show: false })), 5000);
+            }} />
+          </section>
+        )}
+
+        {/* Email Form Section */}
+        {activeTab === 'email' && (
+          <section className="mb-16 max-w-5xl mx-auto">
+            <div className="text-center mb-8">
+              <h3 className="text-4xl font-bold text-l-text-1 dark:text-d-text-1 mb-3 tracking-tight">
+                Compose Your Message
+              </h3>
+              <p className="text-lg md:text-xl font-medium text-l-text-2 dark:text-d-text-2 leading-relaxed">
+                Use the form below to send professional emails through Gmail
+              </p>
+            </div>
+            <EmailForm onEmailSent={handleEmailSent} />
+          </section>
+        )}
 
         {/* Tips & Best Practices Section */}
         <section className="max-w-5xl mx-auto">

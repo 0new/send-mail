@@ -5,6 +5,8 @@ interface User {
   name: string;
   email: string;
   provider: string;
+  profile_name?: string;
+  profile_description?: string;
 }
 
 interface AuthContextType {

@@ -83,6 +83,7 @@ const EmailForm: React.FC<EmailFormProps> = ({ onEmailSent }) => {
 
       const response = await fetch('http://localhost:5000/api/generate-email', {
         method: 'POST',
+        credentials: 'include',
         body: formDataObj,
       });
 
