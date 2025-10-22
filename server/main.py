@@ -231,20 +231,39 @@ async def send_email(
         message["from"] = f"{sender_name} <{sender_email}>"
         message["reply-to"] = sender_email
 
-        # Professional headers to improve deliverability
-        message["X-Mailer"] = "sbl.so v1.0"
-        message["X-Priority"] = "3"
-        message["X-MSMail-Priority"] = "Normal"
-        message["X-Report-Abuse"] = (
-            f"Please report abuse to abuse@{sender_email.split('@')[1]}"
-        )
-
-        # Add message ID for tracking
+        # Professional headers to improve deliverability and prevent spam flagging
         import uuid
-
-        message["Message-ID"] = f"<{uuid.uuid4()}@{sender_email.split('@')[1]}>"
-
-        # Add proper content type
+        from email.utils import formatdate
+        
+        # MIME version (standard)
+        message["MIME-Version"] = "1.0"
+        
+        # Date header (RFC 2822 compliant)
+        message["Date"] = formatdate(localtime=True)
+        
+        # Message ID for tracking and threading
+        domain = sender_email.split('@')[1] if '@' in sender_email else "example.com"
+        message["Message-ID"] = f"<{uuid.uuid4()}@{domain}>"
+        
+        # Mailer identification
+        message["X-Mailer"] = "sbl.so v1.0"
+        message["User-Agent"] = "sbl.so Email Client 1.0"
+        
+        # Priority headers
+        message["X-Priority"] = "3"
+        message["Priority"] = "normal"
+        message["Importance"] = "normal"
+        message["X-MSMail-Priority"] = "Normal"
+        
+        # Anti-spam headers
+        message["Precedence"] = "bulk"
+        message["X-Auto-Response-Suppress"] = "OOF, AutoReply"
+        
+        # Abuse reporting
+        message["X-Report-Abuse"] = f"Please report abuse to abuse@{domain}"
+        message["List-Unsubscribe"] = f"<mailto:unsubscribe@{domain}>"
+        
+        # Content headers
         message["Content-Type"] = "text/plain; charset=utf-8"
         message["Content-Transfer-Encoding"] = "quoted-printable"
 
@@ -300,6 +319,8 @@ async def send_email_professional(
         # Create multipart message for better formatting
         from email.mime.multipart import MIMEMultipart
         from email.mime.text import MIMEText
+        import uuid
+        from email.utils import formatdate
 
         msg = MIMEMultipart("alternative")
         msg["Subject"] = subject
@@ -307,18 +328,34 @@ async def send_email_professional(
         msg["To"] = to_email
         msg["Reply-To"] = sender_email
 
-        # Add professional headers
+        # Professional headers to improve deliverability and prevent spam flagging
+        # MIME version (standard)
+        msg["MIME-Version"] = "1.0"
+        
+        # Date header (RFC 2822 compliant)
+        msg["Date"] = formatdate(localtime=True)
+        
+        # Message ID for tracking and threading
+        domain = sender_email.split('@')[1] if '@' in sender_email else "example.com"
+        msg["Message-ID"] = f"<{uuid.uuid4()}@{domain}>"
+        
+        # Mailer identification
         msg["X-Mailer"] = "sbl.so v1.0"
+        msg["User-Agent"] = "sbl.so Email Client 1.0"
+        
+        # Priority headers
         msg["X-Priority"] = "3"
+        msg["Priority"] = "normal"
+        msg["Importance"] = "normal"
         msg["X-MSMail-Priority"] = "Normal"
-        msg["X-Report-Abuse"] = (
-            f"Please report abuse to abuse@{sender_email.split('@')[1]}"
-        )
-
-        # Add message ID
-        import uuid
-
-        msg["Message-ID"] = f"<{uuid.uuid4()}@{sender_email.split('@')[1]}>"
+        
+        # Anti-spam headers
+        msg["Precedence"] = "bulk"
+        msg["X-Auto-Response-Suppress"] = "OOF, AutoReply"
+        
+        # Abuse reporting and unsubscribe
+        msg["X-Report-Abuse"] = f"Please report abuse to abuse@{domain}"
+        msg["List-Unsubscribe"] = f"<mailto:unsubscribe@{domain}>"
 
         # Create both plain text and HTML versions
         text_content = body

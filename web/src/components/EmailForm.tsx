@@ -171,7 +171,7 @@ const EmailForm: React.FC<EmailFormProps> = ({ onEmailSent }) => {
       <form onSubmit={handleSubmit} className="space-y-6">
         {/* Profile Selection */}
         <div>
-          <label className="block text-base font-bold text-l-text-1 dark:text-d-text-1 mb-3 tracking-tight">
+          <label className="block text-base text-l-text-1 dark:text-d-text-1 mb-3 tracking-tight">
             Select Profile
           </label>
           {loadingProfiles ? (
@@ -183,7 +183,7 @@ const EmailForm: React.FC<EmailFormProps> = ({ onEmailSent }) => {
             <select
               value={selectedProfile?.name || ''}
               onChange={handleProfileSelect}
-              className="w-full px-4 py-3 border border-border-l dark:border-border-d bg-l-bg-1 dark:bg-d-bg-1 text-l-text-1 dark:text-d-text-1 rounded-md focus:outline-none focus:ring-2 focus:ring-accent-1 text-base font-medium"
+              className="w-full px-4 py-3 border border-border-l dark:border-border-d bg-l-bg-1 dark:bg-d-bg-1 text-l-text-1 dark:text-d-text-1 rounded-md focus:outline-none focus:ring-2 focus:ring-accent-1 text-base"
             >
               <option value="">-- Select a profile --</option>
               {profiles.map((profile, index) => (
@@ -195,11 +195,11 @@ const EmailForm: React.FC<EmailFormProps> = ({ onEmailSent }) => {
           )}
           {selectedProfile && (
             <div className="mt-3 p-4 bg-l-bg-1 dark:bg-d-bg-1 rounded-md border border-border-l dark:border-border-d">
-              <p className="text-sm font-medium text-l-text-2 dark:text-d-text-2">
-                <span className="font-bold">Email:</span> {selectedProfile.email}
+              <p className="text-sm text-l-text-2 dark:text-d-text-2">
+                Email: {selectedProfile.email}
               </p>
-              <p className="text-sm font-medium text-l-text-2 dark:text-d-text-2">
-                <span className="font-bold">Location:</span> {selectedProfile.location}
+              <p className="text-sm text-l-text-2 dark:text-d-text-2">
+                Location: {selectedProfile.location}
               </p>
             </div>
           )}
@@ -207,7 +207,7 @@ const EmailForm: React.FC<EmailFormProps> = ({ onEmailSent }) => {
 
         {/* Email Category Selection */}
         <div>
-          <label className="block text-base font-bold text-l-text-1 dark:text-d-text-1 mb-3 tracking-tight">
+          <label className="block text-base text-l-text-1 dark:text-d-text-1 mb-3 tracking-tight">
             Email Category
           </label>
           <div className="flex space-x-4">
@@ -219,7 +219,7 @@ const EmailForm: React.FC<EmailFormProps> = ({ onEmailSent }) => {
                 onChange={(e) => setCategory(e.target.value as 'fun')}
                 className="mr-2"
               />
-              <span className="text-base font-medium text-l-text-2 dark:text-d-text-2">🎉 Fun Outreach</span>
+              <span className="text-base text-l-text-2 dark:text-d-text-2">🎉 Fun Outreach</span>
             </label>
             <label className="flex items-center cursor-pointer">
               <input
@@ -229,7 +229,7 @@ const EmailForm: React.FC<EmailFormProps> = ({ onEmailSent }) => {
                 onChange={(e) => setCategory(e.target.value as 'professional')}
                 className="mr-2"
               />
-              <span className="text-base font-medium text-l-text-2 dark:text-d-text-2">💼 Professional Outreach</span>
+              <span className="text-base text-l-text-2 dark:text-d-text-2">💼 Professional Outreach</span>
             </label>
             <label className="flex items-center cursor-pointer">
               <input
@@ -239,7 +239,7 @@ const EmailForm: React.FC<EmailFormProps> = ({ onEmailSent }) => {
                 onChange={(e) => setCategory(e.target.value as 'casual')}
                 className="mr-2"
               />
-              <span className="text-base font-medium text-l-text-2 dark:text-d-text-2">😊 Casual Outreach</span>
+              <span className="text-base text-l-text-2 dark:text-d-text-2">😊 Casual Outreach</span>
             </label>
           </div>
         </div>
@@ -250,7 +250,7 @@ const EmailForm: React.FC<EmailFormProps> = ({ onEmailSent }) => {
             type="button"
             onClick={generateEmail}
             disabled={!selectedProfile || isGenerating}
-            className="w-full px-6 py-3 bg-accent-2 hover:bg-accent-1 disabled:bg-l-bg-3 dark:disabled:bg-d-bg-3 disabled:text-l-text-3 dark:disabled:text-d-text-3 text-white text-base font-bold rounded-md focus:outline-none focus:ring-2 focus:ring-accent-1 transition-colors duration-200 flex items-center justify-center tracking-tight"
+            className="w-full px-6 py-3 bg-accent-2 hover:bg-accent-1 disabled:bg-l-bg-3 dark:disabled:bg-d-bg-3 disabled:text-l-text-3 dark:disabled:text-d-text-3 text-white text-base font-medium rounded-md focus:outline-none focus:ring-2 focus:ring-accent-1 transition-colors duration-200 flex items-center justify-center tracking-tight"
           >
             {isGenerating ? (
               <>
@@ -270,7 +270,7 @@ const EmailForm: React.FC<EmailFormProps> = ({ onEmailSent }) => {
 
         {showGenerated && (
           <div className="p-4 bg-green-50 dark:bg-green-900/20 border border-green-200 dark:border-green-800 rounded-md">
-            <p className="text-sm font-bold text-green-800 dark:text-green-200 mb-2">
+            <p className="text-sm text-green-800 dark:text-green-200 mb-2">
               ✓ Email Generated! Review and edit before sending.
             </p>
           </div>
@@ -278,7 +278,7 @@ const EmailForm: React.FC<EmailFormProps> = ({ onEmailSent }) => {
 
         {/* To Email */}
         <div>
-          <label htmlFor="to_email" className="block text-base font-bold text-l-text-1 dark:text-d-text-1 mb-3 tracking-tight">
+          <label htmlFor="to_email" className="block text-base text-l-text-1 dark:text-d-text-1 mb-3 tracking-tight">
             To Email *
           </label>
           <input
@@ -286,7 +286,7 @@ const EmailForm: React.FC<EmailFormProps> = ({ onEmailSent }) => {
             id="to_email"
             value={formData.to_email}
             onChange={(e) => handleInputChange('to_email', e.target.value)}
-            className={`w-full px-4 py-3 border rounded-md focus:outline-none focus:ring-2 focus:ring-accent-1 text-base font-medium ${
+            className={`w-full px-4 py-3 border rounded-md focus:outline-none focus:ring-2 focus:ring-accent-1 text-base ${
               errors.to_email
                 ? 'border-accent-danger'
                 : 'border-border-l dark:border-border-d bg-l-bg-1 dark:bg-d-bg-1 text-l-text-1 dark:text-d-text-1'
@@ -300,7 +300,7 @@ const EmailForm: React.FC<EmailFormProps> = ({ onEmailSent }) => {
 
         {/* Subject */}
         <div>
-          <label htmlFor="subject" className="block text-base font-bold text-l-text-1 dark:text-d-text-1 mb-3 tracking-tight">
+          <label htmlFor="subject" className="block text-base text-l-text-1 dark:text-d-text-1 mb-3 tracking-tight">
             Subject *
           </label>
           <input
@@ -308,7 +308,7 @@ const EmailForm: React.FC<EmailFormProps> = ({ onEmailSent }) => {
             id="subject"
             value={formData.subject}
             onChange={(e) => handleInputChange('subject', e.target.value)}
-            className={`w-full px-4 py-3 border rounded-md focus:outline-none focus:ring-2 focus:ring-accent-1 text-base font-medium ${
+            className={`w-full px-4 py-3 border rounded-md focus:outline-none focus:ring-2 focus:ring-accent-1 text-base ${
               errors.subject
                 ? 'border-accent-danger'
                 : 'border-border-l dark:border-border-d bg-l-bg-1 dark:bg-d-bg-1 text-l-text-1 dark:text-d-text-1'
@@ -322,7 +322,7 @@ const EmailForm: React.FC<EmailFormProps> = ({ onEmailSent }) => {
 
         {/* Body */}
         <div>
-          <label htmlFor="body" className="block text-base font-bold text-l-text-1 dark:text-d-text-1 mb-3 tracking-tight">
+          <label htmlFor="body" className="block text-base text-l-text-1 dark:text-d-text-1 mb-3 tracking-tight">
             Message *
           </label>
           <textarea
@@ -330,7 +330,7 @@ const EmailForm: React.FC<EmailFormProps> = ({ onEmailSent }) => {
             rows={8}
             value={formData.body}
             onChange={(e) => handleInputChange('body', e.target.value)}
-            className={`w-full px-4 py-3 border rounded-md focus:outline-none focus:ring-2 focus:ring-accent-1 resize-vertical text-base font-medium leading-relaxed ${
+            className={`w-full px-4 py-3 border rounded-md focus:outline-none focus:ring-2 focus:ring-accent-1 resize-vertical text-base leading-relaxed ${
               errors.body
                 ? 'border-accent-danger'
                 : 'border-border-l dark:border-border-d bg-l-bg-1 dark:bg-d-bg-1 text-l-text-1 dark:text-d-text-1'
@@ -347,7 +347,7 @@ const EmailForm: React.FC<EmailFormProps> = ({ onEmailSent }) => {
           <button
             type="submit"
             disabled={isLoading}
-            className="px-8 py-3 bg-accent-1 hover:bg-accent-2 disabled:bg-l-bg-3 dark:disabled:bg-d-bg-3 disabled:text-l-text-3 dark:disabled:text-d-text-3 text-white text-base font-bold rounded-md focus:outline-none focus:ring-2 focus:ring-accent-1 transition-colors duration-200 flex items-center tracking-tight"
+            className="px-8 py-3 bg-accent-1 hover:bg-accent-2 disabled:bg-l-bg-3 dark:disabled:bg-d-bg-3 disabled:text-l-text-3 dark:disabled:text-d-text-3 text-white text-base font-medium rounded-md focus:outline-none focus:ring-2 focus:ring-accent-1 transition-colors duration-200 flex items-center tracking-tight"
           >
             {isLoading ? (
               <>

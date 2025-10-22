@@ -93,13 +93,13 @@ const ProfileSettings: React.FC<ProfileSettingsProps> = ({ onProfileUpdated }) =
     <div className="bg-l-bg-2 dark:bg-d-bg-2 rounded-lg border border-border-l dark:border-border-d p-8 shadow-lg">
       <div className="flex items-center mb-6">
         <User className="w-6 h-6 text-accent-1 mr-3" />
-        <h3 className="text-2xl font-bold text-l-text-1 dark:text-d-text-1 tracking-tight">
+        <h3 className="text-2xl text-l-text-1 dark:text-d-text-1 tracking-tight">
           Your Profile
         </h3>
       </div>
 
-      <div className="mb-6 p-4 bg-blue-50 dark:bg-blue-900/20 border border-blue-200 dark:border-blue-800 rounded-md">
-        <p className="text-sm font-medium text-blue-900 dark:text-blue-200">
+      <div className="mb-6 p-4 bg-[#3857D3]/5 dark:bg-[#3857D3]/10 border border-[#3857D3]/20 dark:border-[#3857D3]/30 rounded-md">
+        <p className="text-sm text-[#3857D3] dark:text-[#6b85e6]">
           💡 This information will be used by the AI to write personalized emails on your behalf.
           Describe who you are, what you do, and what value you offer to make your outreach more effective.
         </p>
@@ -116,7 +116,7 @@ const ProfileSettings: React.FC<ProfileSettingsProps> = ({ onProfileUpdated }) =
           ) : (
             <AlertCircle className="w-5 h-5 text-red-600 dark:text-red-400 mr-2 flex-shrink-0 mt-0.5" />
           )}
-          <p className={`text-sm font-medium ${
+          <p className={`text-sm ${
             message.type === 'success'
               ? 'text-green-900 dark:text-green-200'
               : 'text-red-900 dark:text-red-200'
@@ -129,7 +129,7 @@ const ProfileSettings: React.FC<ProfileSettingsProps> = ({ onProfileUpdated }) =
       <form onSubmit={handleSubmit} className="space-y-6">
         {/* Profile Name */}
         <div>
-          <label htmlFor="profile_name" className="block text-base font-bold text-l-text-1 dark:text-d-text-1 mb-3 tracking-tight">
+          <label htmlFor="profile_name" className="block text-base text-l-text-1 dark:text-d-text-1 mb-3 tracking-tight">
             Your Name *
           </label>
           <input
@@ -137,7 +137,7 @@ const ProfileSettings: React.FC<ProfileSettingsProps> = ({ onProfileUpdated }) =
             id="profile_name"
             value={profileName}
             onChange={(e) => setProfileName(e.target.value)}
-            className="w-full px-4 py-3 border border-border-l dark:border-border-d bg-l-bg-1 dark:bg-d-bg-1 text-l-text-1 dark:text-d-text-1 rounded-md focus:outline-none focus:ring-2 focus:ring-accent-1 text-base font-medium"
+            className="w-full px-4 py-3 border border-border-l dark:border-border-d bg-l-bg-1 dark:bg-d-bg-1 text-l-text-1 dark:text-d-text-1 rounded-md focus:outline-none focus:ring-2 focus:ring-accent-1 text-base"
             placeholder="e.g., John Smith"
           />
           <p className="mt-2 text-sm text-l-text-3 dark:text-d-text-3">
@@ -147,7 +147,7 @@ const ProfileSettings: React.FC<ProfileSettingsProps> = ({ onProfileUpdated }) =
 
         {/* Profile Description */}
         <div>
-          <label htmlFor="profile_description" className="block text-base font-bold text-l-text-1 dark:text-d-text-1 mb-3 tracking-tight">
+          <label htmlFor="profile_description" className="block text-base text-l-text-1 dark:text-d-text-1 mb-3 tracking-tight">
             About You
           </label>
           <textarea
@@ -155,7 +155,7 @@ const ProfileSettings: React.FC<ProfileSettingsProps> = ({ onProfileUpdated }) =
             rows={6}
             value={profileDescription}
             onChange={(e) => setProfileDescription(e.target.value)}
-            className="w-full px-4 py-3 border border-border-l dark:border-border-d bg-l-bg-1 dark:bg-d-bg-1 text-l-text-1 dark:text-d-text-1 rounded-md focus:outline-none focus:ring-2 focus:ring-accent-1 resize-vertical text-base font-medium leading-relaxed"
+            className="w-full px-4 py-3 border border-border-l dark:border-border-d bg-l-bg-1 dark:bg-d-bg-1 text-l-text-1 dark:text-d-text-1 rounded-md focus:outline-none focus:ring-2 focus:ring-accent-1 resize-vertical text-base leading-relaxed"
             placeholder="Example: I'm a Sales Development Representative at TechCorp, specializing in helping B2B SaaS companies streamline their customer acquisition process. I have 5 years of experience in enterprise sales and a proven track record of helping companies increase their conversion rates by 40%."
           />
           <p className="mt-2 text-sm text-l-text-3 dark:text-d-text-3">
@@ -168,7 +168,7 @@ const ProfileSettings: React.FC<ProfileSettingsProps> = ({ onProfileUpdated }) =
           <button
             type="submit"
             disabled={isLoading}
-            className="px-8 py-3 bg-accent-1 hover:bg-accent-2 disabled:bg-l-bg-3 dark:disabled:bg-d-bg-3 disabled:text-l-text-3 dark:disabled:text-d-text-3 text-white text-base font-bold rounded-md focus:outline-none focus:ring-2 focus:ring-accent-1 transition-colors duration-200 flex items-center tracking-tight"
+            className="px-8 py-3 bg-accent-1 hover:bg-accent-2 disabled:bg-l-bg-3 dark:disabled:bg-d-bg-3 disabled:text-l-text-3 dark:disabled:text-d-text-3 text-white text-base font-medium rounded-md focus:outline-none focus:ring-2 focus:ring-accent-1 transition-colors duration-200 flex items-center tracking-tight"
           >
             {isLoading ? (
               <>

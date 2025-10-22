@@ -20,10 +20,10 @@ const LoginPage: React.FC = () => {
       <div className="container mx-auto px-6 py-16">
         {/* Hero Section */}
         <section className="text-center max-w-4xl mx-auto">
-          <h1 className="text-5xl md:text-7xl font-bold text-l-text-1 dark:text-d-text-1 leading-tight tracking-tight">
-            Professional Email <span className="text-accent-1 font-extrabold">Outreach</span> Made Simple
+          <h1 className="text-5xl md:text-7xl text-l-text-1 dark:text-d-text-1 leading-tight tracking-tight">
+            Professional Email <span className="text-accent-1">Outreach</span> Made Simple
           </h1>
-          <p className="mt-6 max-w-2xl mx-auto text-xl md:text-2xl font-medium text-l-text-2 dark:text-d-text-2 leading-relaxed">
+          <p className="mt-6 max-w-2xl mx-auto text-xl md:text-2xl text-l-text-2 dark:text-d-text-2 leading-relaxed">
             Connect with prospects and clients using AI-powered email automation. Send professional emails that convert—like a top 1% sales rep.
           </p>
 
@@ -36,17 +36,17 @@ const LoginPage: React.FC = () => {
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 8l7.89 4.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
                   </svg>
                 </div>
-                <h3 className="text-2xl font-bold text-l-text-1 dark:text-d-text-1 mb-2 tracking-tight">
+                <h3 className="text-2xl text-l-text-1 dark:text-d-text-1 mb-2 tracking-tight">
                   Get Started Today
                 </h3>
-                <p className="text-base font-medium text-l-text-2 dark:text-d-text-2 leading-relaxed">
+                <p className="text-base text-l-text-2 dark:text-d-text-2 leading-relaxed">
                   Connect your Google account to start sending professional emails through Gmail
                 </p>
               </div>
 
               <button
                 onClick={login}
-                className="w-full flex justify-center items-center px-6 py-3 border border-transparent font-semibold rounded-md text-white bg-accent-1 hover:bg-accent-2 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-accent-1 transition-colors duration-200"
+                className="w-full flex justify-center items-center px-6 py-3 border border-transparent font-medium rounded-md text-white bg-accent-1 hover:bg-accent-2 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-accent-1 transition-colors duration-200"
               >
                 <svg className="w-5 h-5 mr-2" viewBox="0 0 24 24">
                   <path
@@ -87,8 +87,8 @@ const LoginPage: React.FC = () => {
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
                 </svg>
               </div>
-              <p className="font-bold text-l-text-1 dark:text-d-text-1 tracking-tight">Secure</p>
-              <p className="text-sm font-medium text-l-text-2 dark:text-d-text-2 mt-1">OAuth 2.0 Protected</p>
+              <p className="text-l-text-1 dark:text-d-text-1 tracking-tight">Secure</p>
+              <p className="text-sm text-l-text-2 dark:text-d-text-2 mt-1">OAuth 2.0 Protected</p>
             </div>
             <div className="bg-l-bg-2 dark:bg-d-bg-2 p-6 rounded-lg border border-border-l dark:border-border-d">
               <div className="w-12 h-12 bg-accent-1/20 rounded-full flex items-center justify-center mx-auto mb-3">
@@ -96,8 +96,8 @@ const LoginPage: React.FC = () => {
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 10V3L4 14h7v7l9-11h-7z" />
                 </svg>
               </div>
-              <p className="font-bold text-l-text-1 dark:text-d-text-1 tracking-tight">Lightning Fast</p>
-              <p className="text-sm font-medium text-l-text-2 dark:text-d-text-2 mt-1">Send in Seconds</p>
+              <p className="text-l-text-1 dark:text-d-text-1 tracking-tight">Lightning Fast</p>
+              <p className="text-sm text-l-text-2 dark:text-d-text-2 mt-1">Send in Seconds</p>
             </div>
             <div className="bg-l-bg-2 dark:bg-d-bg-2 p-6 rounded-lg border border-border-l dark:border-border-d">
               <div className="w-12 h-12 bg-accent-warning/20 rounded-full flex items-center justify-center mx-auto mb-3">
@@ -105,8 +105,8 @@ const LoginPage: React.FC = () => {
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
                 </svg>
               </div>
-              <p className="font-bold text-l-text-1 dark:text-d-text-1 tracking-tight">99.9% Uptime</p>
-              <p className="text-sm font-medium text-l-text-2 dark:text-d-text-2 mt-1">Always Available</p>
+              <p className="text-l-text-1 dark:text-d-text-1 tracking-tight">99.9% Uptime</p>
+              <p className="text-sm text-l-text-2 dark:text-d-text-2 mt-1">Always Available</p>
             </div>
             <div className="bg-l-bg-2 dark:bg-d-bg-2 p-6 rounded-lg border border-border-l dark:border-border-d">
               <div className="w-12 h-12 bg-accent-1/20 rounded-full flex items-center justify-center mx-auto mb-3">
@@ -114,32 +114,32 @@ const LoginPage: React.FC = () => {
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M7 8h10M7 12h4m1 8l-4-4H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-3l-4 4z" />
                 </svg>
               </div>
-              <p className="font-bold text-l-text-1 dark:text-d-text-1 tracking-tight">AI-Powered</p>
-              <p className="text-sm font-medium text-l-text-2 dark:text-d-text-2 mt-1">Smart Templates</p>
+              <p className="text-l-text-1 dark:text-d-text-1 tracking-tight">AI-Powered</p>
+              <p className="text-sm text-l-text-2 dark:text-d-text-2 mt-1">Smart Templates</p>
             </div>
           </div>
         </section>
 
         {/* Benefits Section */}
         <section className="mt-24 max-w-5xl mx-auto">
-          <h2 className="text-4xl md:text-5xl font-bold text-center mb-3 tracking-tight">Why Choose Our Platform?</h2>
-          <p className="text-center text-lg md:text-xl font-medium text-l-text-2 dark:text-d-text-2 mb-12 leading-relaxed">Everything you need for professional email outreach</p>
+          <h2 className="text-4xl md:text-5xl text-center mb-3 tracking-tight">Why Choose Our Platform?</h2>
+          <p className="text-center text-lg md:text-xl text-l-text-2 dark:text-d-text-2 mb-12 leading-relaxed">Everything you need for professional email outreach</p>
           <div className="grid md:grid-cols-3 gap-8">
             <div className="bg-l-bg-2 dark:bg-d-bg-2 p-8 rounded-lg border border-border-l dark:border-border-d">
-              <h3 className="text-xl font-bold mb-3 text-l-text-1 dark:text-d-text-1 tracking-tight">Professional Templates</h3>
-              <p className="text-base font-medium text-l-text-2 dark:text-d-text-2 leading-relaxed">
+              <h3 className="text-xl mb-3 text-l-text-1 dark:text-d-text-1 tracking-tight">Professional Templates</h3>
+              <p className="text-base text-l-text-2 dark:text-d-text-2 leading-relaxed">
                 Choose from pre-built email templates designed for maximum engagement and response rates.
               </p>
             </div>
             <div className="bg-l-bg-2 dark:bg-d-bg-2 p-8 rounded-lg border border-border-l dark:border-border-d">
-              <h3 className="text-xl font-bold mb-3 text-l-text-1 dark:text-d-text-1 tracking-tight">Gmail Integration</h3>
-              <p className="text-base font-medium text-l-text-2 dark:text-d-text-2 leading-relaxed">
+              <h3 className="text-xl mb-3 text-l-text-1 dark:text-d-text-1 tracking-tight">Gmail Integration</h3>
+              <p className="text-base text-l-text-2 dark:text-d-text-2 leading-relaxed">
                 Send directly from your Gmail account with full OAuth 2.0 security and authentication.
               </p>
             </div>
             <div className="bg-l-bg-2 dark:bg-d-bg-2 p-8 rounded-lg border border-border-l dark:border-border-d">
-              <h3 className="text-xl font-bold mb-3 text-l-text-1 dark:text-d-text-1 tracking-tight">Track Performance</h3>
-              <p className="text-base font-medium text-l-text-2 dark:text-d-text-2 leading-relaxed">
+              <h3 className="text-xl mb-3 text-l-text-1 dark:text-d-text-1 tracking-tight">Track Performance</h3>
+              <p className="text-base text-l-text-2 dark:text-d-text-2 leading-relaxed">
                 Monitor your email campaigns and see what's working with detailed analytics and insights.
               </p>
             </div>
